@@ -1,17 +1,393 @@
 <!DOCTYPE html>
-<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Saffron Table — Modern West African kitchen in Lekki</title><meta name="description" content="Saffron Table: Modern West African kitchen in Lekki. Seasonal small plates, slow-cooked mains and fresh juices in the heart of Lekki.">
-<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='20' fill='%237c2d12'/><text x='50' y='65' font-size='42' text-anchor='middle' fill='white' font-family='Georgia'>ST</text></svg>">
-<link rel="stylesheet" href="styles.css"></head><body>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Saffron Table — Modern West African Fine Dining in Lekki, Lagos</title>
+<meta name="description" content="Saffron Table is a modern West African fine-dining restaurant in Lekki, Lagos. Smoky jollof, suya, pepper soup and slow-cooked mains, reimagined with seasonal produce. Reserve a table.">
+<meta name="robots" content="index, follow">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Saffron Table — Modern West African Fine Dining, Lekki">
+<meta property="og:description" content="Fire, spice and patience. West African classics, plated for the modern table in Lekki, Lagos.">
+<meta property="og:image" content="https://images.unsplash.com/photo-1414235077428-338989a2e8c0?q=80&w=1600&auto=format&fit=crop">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='18' fill='%231c1917'/%3E%3Ctext x='50' y='68' font-size='52' text-anchor='middle' fill='%23d97706' font-family='Georgia,serif' font-style='italic'%3ES%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,600;1,9..144,300;1,9..144,400&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"Restaurant","name":"Saffron Table","servesCuisine":"West African","priceRange":"₦₦₦","telephone":"+234 800 555 0101","email":"hello@saffrontable.example","address":{"@type":"PostalAddress","streetAddress":"14 Admiralty Way","addressLocality":"Lekki Phase 1, Lagos","addressCountry":"NG"},"openingHours":"Tu-Su 12:00-23:00"}
+</script>
+</head>
+<body>
 <a class="skip" href="#main">Skip to content</a>
-<header><a class="logo" href="#">Saffron Table</a><nav aria-label="Main"><a href="#services">Services</a><a href="#about">About</a><a href="#contact">Contact</a></nav><button id="navBtn" aria-label="Menu">☰</button></header>
+
+<header class="site-header" id="top">
+  <div class="header-inner">
+    <a class="brand" href="#top" aria-label="Saffron Table — home">
+      <span class="brand-mark" aria-hidden="true">S</span>
+      <span class="brand-text">Saffron <em>Table</em><small>Lekki · Lagos</small></span>
+    </a>
+    <nav class="main-nav" id="mainNav" aria-label="Main navigation">
+      <a href="#story">Our Story</a>
+      <a href="#menu">Menu</a>
+      <a href="#chef">Chef</a>
+      <a href="#gallery">Gallery</a>
+      <a href="#visit">Visit</a>
+    </nav>
+    <div class="header-actions">
+      <button class="cart-btn" id="cartOpen" type="button" aria-haspopup="dialog" aria-controls="cartDrawer">
+        Order <span class="cart-count" id="cartCount" aria-label="items in order">0</span>
+      </button>
+      <a class="btn btn-gold btn-small" href="#reserve">Reserve</a>
+      <button class="nav-toggle" id="navToggle" type="button" aria-expanded="false" aria-controls="mainNav" aria-label="Open menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </div>
+</header>
+
 <main id="main">
-<section class="hero"><p class="eyebrow">Modern West African kitchen in Lekki</p><h1>Fire-kissed flavours, served with warmth.</h1><p>Seasonal small plates, slow-cooked mains and fresh juices in the heart of Lekki.</p><a class="btn" href="#services">Book a table</a></section>
-<section id="services"><h2>What we do</h2><div class="grid"><article class="card"><h3>Small Plates</h3><p>Charred suya skewers, pepper soup shots and garden salads to start.</p></article><article class="card"><h3>Mains</h3><p>Smoky jollof, grilled fish, slow goat stew and plantain specials.</p></article><article class="card"><h3>Private Dining</h3><p>A 24-seat room for birthdays, team dinners and celebrations.</p></article></div></section>
-<section id="menu"><h2>Menu</h2><div class="tabs" role="tablist"><button class="tab active" data-tab="starters">Starters</button><button class="tab" data-tab="mains">Mains</button><button class="tab" data-tab="drinks">Drinks</button></div><div id="menuGrid" class="grid"></div></section>
-<section id="order"><h2>Your order</h2><ul id="cartList"></ul><p><strong>Total: <span id="cartTotal">₦0</span></strong></p><button class="btn" id="checkoutBtn">Place order</button><p id="orderMsg" role="status"></p></section>
-<section id="book"><h2>Reserve a table</h2><form id="bookForm" novalidate><label>Name<input name="name" required></label><label>Phone<input name="phone" required pattern="[0-9+ ]{7,}"></label><label>Date<input type="date" name="date" required></label><label>Guests<input type="number" name="guests" min="1" max="20" value="2" required></label><button class="btn">Reserve</button><p class="msg" role="status"></p></form></section>
-<section id="about"><h2>About Saffron Table</h2><p>We are a Lagos-based team focused on clear communication, fair pricing and reliable follow-through. Every enquiry gets a named contact and a written next step.</p></section>
-<section id="contact"><h2>Contact</h2><p>Email: <a href="mailto:hello@saffrontable.example">hello@saffrontable.example</a><br>Phone: +234 800 555 0101<br>Open Monday to Saturday, 9am to 6pm.</p></section>
-</main><footer><p>© 2026 Saffron Table. All rights reserved.</p></footer>
-<script src="script.js"></script></body></html>
+
+  <!-- HERO -->
+  <section class="hero" aria-label="Welcome to Saffron Table">
+    <img class="hero-img" src="https://images.unsplash.com/photo-1414235077428-338989a2e8c0?q=80&w=2000&auto=format&fit=crop" alt="Candlelit fine-dining table with plated dishes and wine glasses" fetchpriority="high">
+    <div class="hero-shade" aria-hidden="true"></div>
+    <div class="hero-content">
+      <p class="eyebrow light"><span class="rule" aria-hidden="true"></span> Modern West African · Lekki Phase 1</p>
+      <h1>Fire, spice<br>&amp; <em>patience.</em></h1>
+      <p class="hero-lede">The dishes we grew up on — smoky jollof, pepper soup, suya off the coals — cooked slowly, seasoned boldly, and plated for the modern table.</p>
+      <div class="hero-cta">
+        <a class="btn btn-gold" href="#reserve">Reserve a table</a>
+        <a class="btn btn-ghost" href="#menu">Explore the menu</a>
+      </div>
+      <dl class="hero-meta">
+        <div><dt>Tue – Sun</dt><dd>12 noon – 11pm</dd></div>
+        <div><dt>Tasting menu</dt><dd>Seven courses, Thu – Sat</dd></div>
+        <div><dt>Private room</dt><dd>Seats twenty-four</dd></div>
+      </dl>
+    </div>
+    <p class="hero-scroll" aria-hidden="true">Scroll<span></span></p>
+  </section>
+
+  <!-- INTRO STRIP -->
+  <section class="intro reveal" aria-label="Introduction">
+    <p class="intro-big">“We do not chase novelty. We chase the <em>memory</em> of a flavour — then cook it better than you remember.”</p>
+    <p class="intro-attr">— The Saffron Table kitchen</p>
+  </section>
+
+  <!-- STORY -->
+  <section class="story" id="story">
+    <div class="story-media reveal">
+      <img src="https://images.unsplash.com/photo-1596040033229-a9821ebd058d?q=80&w=1200&auto=format&fit=crop" alt="Bowls of vibrant ground spices at a market stall" loading="lazy">
+      <img class="story-media-small" src="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?q=80&w=1000&auto=format&fit=crop" alt="Warm restaurant dining room with set tables" loading="lazy">
+      <p class="story-stamp" aria-hidden="true">Est.<br><strong>2019</strong></p>
+    </div>
+    <div class="story-copy reveal">
+      <p class="eyebrow"><span class="num">01</span> Our story</p>
+      <h2>From a family pot<br>to a <em>Lekki table.</em></h2>
+      <p class="dropcap">Saffron Table began with a simple frustration: the food of home was everywhere, but rarely given the room it deserved. We opened our doors in Lekki with one long table, a charcoal grill, and recipes carried from grandmothers in Ibadan, Enugu and Accra.</p>
+      <p>Today the room is bigger, but the rules have not changed. Peppers are smoked, not rushed. Stocks simmer overnight. Plantain is bought ripe and cooked the same day. Every plate that leaves the pass should taste like somebody cared — because somebody did.</p>
+      <ul class="story-points">
+        <li><strong>Charcoal first</strong><span>Suya, fish and corn finished over real coals, every service.</span></li>
+        <li><strong>Market mornings</strong><span>Produce from Lekki and Mile 12, chosen daily, never frozen.</span></li>
+        <li><strong>One menu, in season</strong><span>Short, deliberate, and rewritten as the markets change.</span></li>
+      </ul>
+      <a class="text-link" href="#chef">Meet the chef <span aria-hidden="true">→</span></a>
+    </div>
+  </section>
+
+  <!-- MENU -->
+  <section class="menu" id="menu">
+    <div class="section-head reveal">
+      <p class="eyebrow"><span class="num">02</span> The menu</p>
+      <h2>Cooked over fire,<br><em>served with intent.</em></h2>
+      <p class="section-lede">Add dishes to your order for collection, or simply arrive hungry. Prices include VAT; a discretionary 10% service charge is added to orders.</p>
+    </div>
+
+    <div class="menu-tabs" role="tablist" aria-label="Menu categories">
+      <button class="tab is-active" type="button" role="tab" aria-selected="true" data-filter="starters" id="tab-starters">To Begin</button>
+      <button class="tab" type="button" role="tab" aria-selected="false" data-filter="mains" id="tab-mains">Mains</button>
+      <button class="tab" type="button" role="tab" aria-selected="false" data-filter="sweet" id="tab-sweet">Sweet &amp; Sips</button>
+      <button class="tab" type="button" role="tab" aria-selected="false" data-filter="all" id="tab-all">Everything</button>
+    </div>
+
+    <div class="menu-grid" id="menuGrid">
+      <!-- Starters -->
+      <article class="dish reveal" data-cat="starters">
+        <div class="dish-media"><img src="https://images.unsplash.com/photo-1547592166-23ac45744acd?q=80&w=900&auto=format&fit=crop" alt="Steaming bowl of pepper soup with herbs" loading="lazy"><span class="dish-tag">Signature</span></div>
+        <div class="dish-body">
+          <div class="dish-head"><h3>Goat Pepper Soup</h3><span class="dots" aria-hidden="true"></span><p class="price">₦8,500</p></div>
+          <p>Slow-braised goat in a clear, fiery broth of uziza, scent leaf and smoked pepper. The bowl that built our name.</p>
+          <button class="add-btn" type="button" data-add data-name="Goat Pepper Soup" data-price="8500">Add to order <span aria-hidden="true">+</span></button>
+        </div>
+      </article>
+      <article class="dish reveal" data-cat="starters">
+        <div class="dish-media"><img src="https://images.unsplash.com/photo-1551218808-94e220e084d2?q=80&w=900&auto=format&fit=crop" alt="Elegantly plated small plate with sauce and greens" loading="lazy"></div>
+        <div class="dish-body">
+          <div class="dish-head"><h3>Suya-Spiced Prawns</h3><span class="dots" aria-hidden="true"></span><p class="price">₦12,000</p></div>
+          <p>Char-grilled prawns dusted in house yaji, with cucumber, red onion and a lime–groundnut emulsion.</p>
+          <button class="add-btn" type="button" data-add data-name="Suya-Spiced Prawns" data-price="12000">Add to order <span aria-hidden="true">+</span></button>
+        </div>
+      </article>
+      <article class="dish reveal" data-cat="starters">
+        <div class="dish-media"><img src="https://images.unsplash.com/photo-1546069901-ba9599a7e63c?q=80&w=900&auto=format&fit=crop" alt="Colourful garden salad bowl with vegetables" loading="lazy"><span class="dish-tag">Garden</span></div>
+        <div class="dish-body">
+          <div class="dish-head"><h3>Garden &amp; Avocado Salad</h3><span class="dots" aria-hidden="true"></span><p class="price">₦7,500</p></div>
+          <p>Shaved vegetables, avocado, toasted seeds and a tamarind–honey dressing. Bright, cold, alive.</p>
+          <button class="add-btn" type="button" data-add data-name="Garden &amp; Avocado Salad" data-price="7500">Add to order <span aria-hidden="true">+</span></button>
+        </div>
+      </article>
+
+      <!-- Mains -->
+      <article class="dish reveal" data-cat="mains">
+        <div class="dish-media"><img src="https://images.unsplash.com/photo-1504674900247-0877df9cc836?q=80&w=900&auto=format&fit=crop" alt="Plated grilled meat with vegetables and sauce" loading="lazy"><span class="dish-tag">Most ordered</span></div>
+        <div class="dish-body">
+          <div class="dish-head"><h3>Smoky Party Jollof</h3><span class="dots" aria-hidden="true"></span><p class="price">₦14,500</p></div>
+          <p>Firewood-smoked tomato rice, charred chicken, caramelised plantain and a whisper of thyme. No shortcuts.</p>
+          <button class="add-btn" type="button" data-add data-name="Smoky Party Jollof" data-price="14500">Add to order <span aria-hidden="true">+</span></button>
+        </div>
+      </article>
+      <article class="dish reveal" data-cat="mains">
+        <div class="dish-media"><img src="https://images.unsplash.com/photo-1467003909585-2f8a72700288?q=80&w=900&auto=format&fit=crop" alt="Grilled fish fillet plated with greens and lemon" loading="lazy"></div>
+        <div class="dish-body">
+          <div class="dish-head"><h3>Charcoal Croaker</h3><span class="dots" aria-hidden="true"></span><p class="price">₦18,000</p></div>
+          <p>Whole croaker off the coals, pepper relish, grilled lime and coconut rice. For one hungry person, or two polite ones.</p>
+          <button class="add-btn" type="button" data-add data-name="Charcoal Croaker" data-price="18000">Add to order <span aria-hidden="true">+</span></button>
+        </div>
+      </article>
+      <article class="dish reveal" data-cat="mains">
+        <div class="dish-media"><img src="https://images.unsplash.com/photo-1544025162-d76694265947?q=80&w=900&auto=format&fit=crop" alt="Glazed slow-cooked ribs on a serving board" loading="lazy"></div>
+        <div class="dish-body">
+          <div class="dish-head"><h3>Slow Goat &amp; Ofada</h3><span class="dots" aria-hidden="true"></span><p class="price">₦16,500</p></div>
+          <p>Goat shoulder braised until it surrenders, ayamase sauce, ofada rice and a boiled egg done properly.</p>
+          <button class="add-btn" type="button" data-add data-name="Slow Goat &amp; Ofada" data-price="16500">Add to order <span aria-hidden="true">+</span></button>
+        </div>
+      </article>
+      <article class="dish reveal" data-cat="mains">
+        <div class="dish-media"><img src="https://images.unsplash.com/photo-1600891964092-4316c288032e?q=80&w=900&auto=format&fit=crop" alt="Sliced grilled steak plated with sauce" loading="lazy"><span class="dish-tag">From the grill</span></div>
+        <div class="dish-body">
+          <div class="dish-head"><h3>Suya Steak Frites</h3><span class="dots" aria-hidden="true"></span><p class="price">₦21,000</p></div>
+          <p>Dry-aged sirloin rubbed in yaji, hand-cut yam fries, and a smoked-pepper butter that melts as you watch.</p>
+          <button class="add-btn" type="button" data-add data-name="Suya Steak Frites" data-price="21000">Add to order <span aria-hidden="true">+</span></button>
+        </div>
+      </article>
+
+      <!-- Sweet & sips -->
+      <article class="dish reveal" data-cat="sweet">
+        <div class="dish-media"><img src="https://images.unsplash.com/photo-1488477181946-6428a0291777?q=80&w=900&auto=format&fit=crop" alt="Caramel-topped baked custard dessert with berries" loading="lazy"></div>
+        <div class="dish-body">
+          <div class="dish-head"><h3>Coconut Crème Brûlée</h3><span class="dots" aria-hidden="true"></span><p class="price">₦6,500</p></div>
+          <p>Coconut custard under a glass-thin caramel, toasted coconut and a little lime zest to wake it up.</p>
+          <button class="add-btn" type="button" data-add data-name="Coconut Crème Brûlée" data-price="6500">Add to order <span aria-hidden="true">+</span></button>
+        </div>
+      </article>
+      <article class="dish reveal" data-cat="sweet">
+        <div class="dish-media"><img src="https://images.unsplash.com/photo-1551024709-8f23befc6f87?q=80&w=900&auto=format&fit=crop" alt="Colourful chilled drinks garnished with citrus" loading="lazy"><span class="dish-tag">House pour</span></div>
+        <div class="dish-body">
+          <div class="dish-head"><h3>Chapman, Properly</h3><span class="dots" aria-hidden="true"></span><p class="price">₦5,000</p></div>
+          <p>Our chapman, balanced and bitter-edged, with fresh citrus and cucumber. Zobo cooler also available.</p>
+          <button class="add-btn" type="button" data-add data-name="Chapman, Properly" data-price="5000">Add to order <span aria-hidden="true">+</span></button>
+        </div>
+      </article>
+    </div>
+    <p class="menu-note reveal">Allergies or a table of twelve? Tell us when you reserve — the kitchen would rather know than guess. <a href="#reserve">Reserve now</a></p>
+  </section>
+
+  <!-- CHEF -->
+  <section class="chef" id="chef">
+    <div class="chef-copy reveal">
+      <p class="eyebrow light"><span class="num">03</span> The chef</p>
+      <h2>Amara cooks the way<br>her grandmother <em>argued</em> —<br>with conviction.</h2>
+      <p>Chef Amara Okafor trained in Lagos and Accra, spent four years in hotel kitchens learning discipline, then came home to unlearn everything that made food timid. Her cooking is precise about technique and stubborn about flavour.</p>
+      <blockquote>
+        <p>“Fine dining is not small portions. It is respect — for the ingredient, for the cook, and for the person who trusted you with their evening.”</p>
+        <cite>Chef Amara Okafor, Chef-Patron</cite>
+      </blockquote>
+      <dl class="chef-stats">
+        <div><dt>14</dt><dd>Years at the stove</dd></div>
+        <div><dt>7</dt><dd>Courses, tasting menu</dd></div>
+        <div><dt>1</dt><dd>Charcoal grill, no gas</dd></div>
+      </dl>
+    </div>
+    <div class="chef-media reveal">
+      <img src="https://images.unsplash.com/photo-1577219491135-ce391730fb2c?q=80&w=1100&auto=format&fit=crop" alt="Chef in whites working in a professional kitchen" loading="lazy">
+      <img class="chef-media-small" src="https://images.unsplash.com/photo-1581299894007-aaa50297cf16?q=80&w=900&auto=format&fit=crop" alt="Chef carefully plating a dish with tweezers" loading="lazy">
+    </div>
+  </section>
+
+  <!-- GALLERY -->
+  <section class="gallery" id="gallery">
+    <div class="section-head reveal">
+      <p class="eyebrow"><span class="num">04</span> The room</p>
+      <h2>Low light, warm wood,<br><em>long evenings.</em></h2>
+    </div>
+    <div class="gallery-strip reveal">
+      <figure><img src="https://images.unsplash.com/photo-1552566626-52f8b828add9?q=80&w=1000&auto=format&fit=crop" alt="Guests dining in a warmly lit restaurant" loading="lazy"><figcaption>The main room</figcaption></figure>
+      <figure><img src="https://images.unsplash.com/photo-1559339352-11d035aa65de?q=80&w=1000&auto=format&fit=crop" alt="Set table with plates and glassware ready for service" loading="lazy"><figcaption>Before service</figcaption></figure>
+      <figure><img src="https://images.unsplash.com/photo-1514933651103-005eec06c04b?q=80&w=1000&auto=format&fit=crop" alt="Restaurant bar with shelves of bottles in low light" loading="lazy"><figcaption>The bar counter</figcaption></figure>
+      <figure><img src="https://images.unsplash.com/photo-1550966871-3ed3cdb5ed0c?q=80&w=1000&auto=format&fit=crop" alt="Plated dish served at a restaurant table" loading="lazy"><figcaption>From the pass</figcaption></figure>
+    </div>
+  </section>
+
+  <!-- TESTIMONIALS -->
+  <section class="voices" aria-label="Guest comments">
+    <p class="eyebrow reveal"><span class="num">05</span> Word of mouth</p>
+    <div class="voices-grid">
+      <figure class="voice reveal">
+        <div class="stars" aria-label="Rated 5 out of 5">★★★★★</div>
+        <blockquote>“The pepper soup tastes like home and the room feels like a celebration. We have stopped going anywhere else for anniversaries.”</blockquote>
+        <figcaption>— Funmi, Lekki</figcaption>
+      </figure>
+      <figure class="voice reveal">
+        <div class="stars" aria-label="Rated 5 out of 5">★★★★★</div>
+        <blockquote>“I brought clients from London who thought they knew jollof. The smoky party jollof ended that conversation politely.”</blockquote>
+        <figcaption>— Tunde, Victoria Island</figcaption>
+      </figure>
+      <figure class="voice reveal">
+        <div class="stars" aria-label="Rated 5 out of 5">★★★★★</div>
+        <blockquote>“Booked the private room for my mother’s seventieth. The team remembered every name, every allergy, every song she liked.”</blockquote>
+        <figcaption>— Adaeze, Ikoyi</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <!-- RESERVE / VISIT -->
+  <section class="reserve" id="reserve">
+    <div class="reserve-info reveal" id="visit">
+      <p class="eyebrow light"><span class="num">06</span> Visit us</p>
+      <h2>Your table is<br><em>waiting.</em></h2>
+      <p>Walk-ins are welcome at the bar counter. For the dining room, especially Thursday to Saturday, reserving ahead is strongly advised.</p>
+      <address>
+        <p><strong>Saffron Table</strong><br>14 Admiralty Way, Lekki Phase 1<br>Lagos, Nigeria</p>
+        <p><a href="tel:+2348005550101">+234 800 555 0101</a><br><a href="mailto:hello@saffrontable.example">hello@saffrontable.example</a></p>
+      </address>
+      <dl class="hours">
+        <div><dt>Tuesday – Thursday</dt><dd>12:00 – 22:00</dd></div>
+        <div><dt>Friday – Saturday</dt><dd>12:00 – 23:00</dd></div>
+        <div><dt>Sunday</dt><dd>13:00 – 21:00</dd></div>
+        <div><dt>Monday</dt><dd>Closed — the coals rest</dd></div>
+      </dl>
+    </div>
+
+    <div class="reserve-panel reveal">
+      <h3>Reserve a table</h3>
+      <p class="panel-sub">We reply within two hours during opening times to confirm.</p>
+      <form id="reserveForm" novalidate>
+        <div class="field">
+          <label for="rName">Full name</label>
+          <input id="rName" name="name" type="text" autocomplete="name" placeholder="e.g. Chiamaka Eze" required>
+          <p class="error" id="err-rName" role="alert"></p>
+        </div>
+        <div class="field-row">
+          <div class="field">
+            <label for="rPhone">Phone</label>
+            <input id="rPhone" name="phone" type="tel" autocomplete="tel" placeholder="+234 800 555 0101" required>
+            <p class="error" id="err-rPhone" role="alert"></p>
+          </div>
+          <div class="field">
+            <label for="rGuests">Guests</label>
+            <select id="rGuests" name="guests" required>
+              <option value="">Select</option>
+              <option>1</option><option selected>2</option><option>3</option><option>4</option>
+              <option>5</option><option>6</option><option>7</option><option>8</option>
+              <option value="9+">9 or more (private room)</option>
+            </select>
+            <p class="error" id="err-rGuests" role="alert"></p>
+          </div>
+        </div>
+        <div class="field-row">
+          <div class="field">
+            <label for="rDate">Date</label>
+            <input id="rDate" name="date" type="date" required>
+            <p class="error" id="err-rDate" role="alert"></p>
+          </div>
+          <div class="field">
+            <label for="rTime">Time</label>
+            <select id="rTime" name="time" required>
+              <option value="">Select</option>
+              <option>12:30</option><option>13:30</option><option>15:00</option>
+              <option>18:00</option><option>19:00</option><option>19:30</option>
+              <option>20:00</option><option>20:30</option><option>21:00</option>
+            </select>
+            <p class="error" id="err-rTime" role="alert"></p>
+          </div>
+        </div>
+        <div class="field">
+          <label for="rNotes">Occasion or allergies <span class="optional">(optional)</span></label>
+          <textarea id="rNotes" name="notes" rows="3" placeholder="Anniversary, window seat, nut allergy…"></textarea>
+        </div>
+        <button class="btn btn-gold btn-block" type="submit">Request reservation</button>
+        <p class="form-note">No card required. We hold tables for 15 minutes past the booked time.</p>
+      </form>
+      <div class="reserve-success" id="reserveSuccess" hidden tabindex="-1" role="status">
+        <p class="success-mark" aria-hidden="true">✓</p>
+        <h4>Request received.</h4>
+        <p id="successText">Thank you. We will call to confirm shortly.</p>
+        <button class="btn btn-outline" type="button" id="reserveAgain">Make another request</button>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <a class="brand" href="#top"><span class="brand-mark" aria-hidden="true">S</span><span class="brand-text">Saffron <em>Table</em><small>Lekki · Lagos</small></span></a>
+      <p>Modern West African fine dining. Fire, spice and patience, six days a week.</p>
+      <p class="footer-social">
+        <a href="#" aria-label="Saffron Table on Instagram">Instagram</a>
+        <a href="#" aria-label="Saffron Table on X">X</a>
+        <a href="#" aria-label="Saffron Table on Facebook">Facebook</a>
+      </p>
+    </div>
+    <nav aria-label="Footer">
+      <h4>Explore</h4>
+      <a href="#story">Our Story</a>
+      <a href="#menu">Menu</a>
+      <a href="#chef">Chef</a>
+      <a href="#gallery">Gallery</a>
+      <a href="#reserve">Reservations</a>
+    </nav>
+    <div>
+      <h4>Visit</h4>
+      <p>14 Admiralty Way<br>Lekki Phase 1, Lagos</p>
+      <p><a href="tel:+2348005550101">+234 800 555 0101</a><br><a href="mailto:hello@saffrontable.example">hello@saffrontable.example</a></p>
+    </div>
+    <div>
+      <h4>Good to know</h4>
+      <p>Private room seats 24.<br>Tasting menu Thu – Sat.<br>Valet parking from 18:00.<br>Children welcome before 19:00.</p>
+    </div>
+  </div>
+  <div class="footer-base">
+    <p>© <span id="year">2026</span> Saffron Table. All rights reserved.</p>
+    <p><a href="#top">Back to top ↑</a></p>
+  </div>
+</footer>
+
+<!-- CART DRAWER -->
+<div class="drawer-backdrop" id="drawerBackdrop" hidden></div>
+<aside class="cart-drawer" id="cartDrawer" role="dialog" aria-modal="true" aria-labelledby="cartTitle" hidden>
+  <div class="cart-head">
+    <h2 id="cartTitle">Your order</h2>
+    <button class="icon-btn" id="cartClose" type="button" aria-label="Close order panel">×</button>
+  </div>
+  <p class="cart-sub">For collection from 14 Admiralty Way. We will call to confirm timing.</p>
+  <ul class="cart-list" id="cartList"></ul>
+  <p class="cart-empty" id="cartEmpty">Your order is empty. The pepper soup is a fine place to start.</p>
+  <dl class="cart-totals" id="cartTotals" hidden>
+    <div><dt>Subtotal</dt><dd id="cartSubtotal">₦0</dd></div>
+    <div><dt>Service (10%)</dt><dd id="cartService">₦0</dd></div>
+    <div class="grand"><dt>Total</dt><dd id="cartTotal">₦0</dd></div>
+  </dl>
+  <button class="btn btn-gold btn-block" id="checkoutBtn" type="button" disabled>Place order</button>
+  <p class="cart-msg" id="cartMsg" role="status"></p>
+  <button class="btn btn-outline btn-block" id="cartContinue" type="button">Continue browsing</button>
+</aside>
+
+<p class="toast" id="toast" role="status" aria-live="polite"></p>
+
+<script src="script.js"></script>
+</body>
+</html>
